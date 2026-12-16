@@ -1,0 +1,199 @@
+---
+interface Props {
+  image: string;
+  imageFallback?: string;
+  imageAlt?: string;
+  title: string;
+  category?: string;
+  details?: string;
+  href?: string;
+  class?: string;
+}
+
+const {
+  image,
+  imageFallback,
+  imageAlt = '',
+  title,
+  category,
+  details,
+  href,
+  class: className = '',
+} = Astro.props;
+---
+
+<div class="book-cover-flip__container">
+  <div class={`book-cover-flip ${className}`}>
+    <div class="book-cover-flip__inner">
+      <div class="book-cover-flip__face book-cover-flip__front">
+        <img
+          src={image}
+          alt={imageAlt}
+          loading="lazy"
+          data-fallback={imageFallback}
+          onerror="if (this.dataset.fallback) { this.onerror=null; this.src=this.dataset.fallback; }"
+        />
+      </div>
+      <div class="book-cover-flip__face book-cover-flip__back">
+        {category && <span class="book-cover-flip__category">{category}</span>}
+        <h3>{title}</h3>
+        {details && <p>{details}</p>}
+        <span class="book-cover-flip__arrow" aria-hidden="true">↗</span>
+      </div>
+    </div>
+  </div>
+  {href && <a class="book-cover-flip__overlay-link" href={href} aria-label={`View details for ${title}`} />}
+</div>
+
+<style>
+  .book-cover-flip__container {
+    position: relative;
+    display: block;
+    width: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .book-cover-flip__overlay-link {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: var(--radius-md);
+  }
+
+  .book-cover-flip {
+    --book-flip-duration: 650ms;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: transparent;
+    perspective: 1200px;
+    box-shadow: 0 16px 38px rgba(17, 34, 28, 0.16);
+    transition: box-shadow 350ms ease, transform 350ms ease;
+  }
+
+  .book-cover-flip__container:hover .book-cover-flip,
+  .book-cover-flip__container:focus-within .book-cover-flip {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px rgba(17, 34, 28, 0.22);
+  }
+
+  .book-cover-flip__inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform var(--book-flip-duration) cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .book-cover-flip__container:hover .book-cover-flip__inner,
+  .book-cover-flip__container:focus-within .book-cover-flip__inner {
+    transform: rotateY(180deg);
+  }
+
+  .book-cover-flip__face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    backface-visibility: hidden;
+  }
+
+  .book-cover-flip__front {
+    background: var(--color-bg-secondary);
+  }
+
+  .book-cover-flip__front img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .book-cover-flip__front::after {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: inherit;
+    content: '';
+    pointer-events: none;
+  }
+
+  .book-cover-flip__back {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: clamp(18px, 2vw, 28px);
+    transform: rotateY(180deg);
+    background: transparent;
+    color: var(--color-text-primary);
+  }
+
+  .book-cover-flip__category {
+    color: var(--color-green);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .book-cover-flip__back h3 {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-heading);
+    font-size: clamp(1.05rem, 1.5vw, 1.5rem);
+    line-height: 1.25;
+  }
+
+  .book-cover-flip__back p {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.86rem;
+    line-height: 1.65;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+  }
+
+  .book-cover-flip__arrow {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    margin-top: auto;
+    margin-left: auto;
+    place-items: center;
+    border: 1px solid rgba(24, 53, 45, 0.35);
+    border-radius: 50%;
+    color: var(--color-green);
+    font-size: 1.2rem;
+    transition: background var(--transition), transform var(--transition);
+  }
+
+  .book-cover-flip__container:hover .book-cover-flip__arrow,
+  .book-cover-flip__container:focus-within .book-cover-flip__arrow {
+    transform: translate(2px, -2px);
+    background: rgba(24, 53, 45, 0.06);
+  }
+
+  .book-cover-flip__overlay-link:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 4px;
+    border-radius: var(--radius-md);
+  }
+
+  .book-cover-flip--card {
+    border-radius: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .book-cover-flip,
+    .book-cover-flip__inner,
+    .book-cover-flip__arrow {
+      transition-duration: 1ms;
+    }
+  }
+</style>

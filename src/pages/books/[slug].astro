@@ -1,0 +1,117 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import CheckoutButtoon from '../../components/books/CheckoutButtoon.astro';
+import { bookCatalog } from '../../data/bookCatalog';
+import { findCatalogProduct, getAllBooks, getBookBySlug } from '../../services/books';
+import { decodeHtmlEntities } from '../../lib/helpers';
+import '../../styles/pages/books.css';
+
+export const prerender = false;
+
+const { slug } = Astro.params;
+const catalogEntry = slug ? bookCatalog.find((entry) => entry.slug === slug) : undefined;
+const book = catalogEntry
+  ? findCatalogProduct(catalogEntry, await getAllBooks()) ?? null
+  : slug
+    ? await getBookBySlug(slug)
+    : null;
+
+if (!book && !catalogEntry) {
+  return Astro.redirect('/books');
+}
+
+function renderStars(rating: number): string {
+  const rounded = Math.round(rating);
+  return '★'.repeat(rounded) + '☆'.repeat(5 - rounded);
+}
+
+const decodedName = book ? decodeHtmlEntities(book.name) : catalogEntry!.title;
+const category = book?.categories.find((c) => c.slug !== 'books')?.name
+  ?? (catalogEntry ? ({ prose: 'Works of Prose', poetry: 'Works of Poetry', urdu: 'Urdu Books' }[catalogEntry.category]) : undefined);
+const description = book
+  ? decodeHtmlEntities(book.shortDescription || book.description).slice(0, 155)
+  : `Explore ${decodedName} by Khalid Rauf Qureshi.`;
+const coverImage = catalogEntry?.coverImage ?? book?.featuredImage ?? '/images/book-placeholder.svg';
+---
+
+<MainLayout title={decodedName} description={description}>
+  <section class="section">
+    <div class="container">
+      <p style="margin-bottom: var(--space-lg); font-size: 0.85rem; color: var(--color-text-muted);">
+        <a href="/" style="color: inherit;">Home</a> /
+        <a href="/books" style="color: inherit;">Books</a> /
+        <span style="color: var(--color-text-primary);">{decodedName}</span>
+      </p>
+
+      <div class="book-detail__grid">
+        <figure class="book-detail__cover">
+          <img
+            src={coverImage}
+            alt={`${decodedName} book cover`}
+            loading="eager"
+            data-fallback="/images/book-placeholder.svg"
+            onerror="if (this.dataset.fallback) { this.onerror=null; this.src=this.dataset.fallback; }"
+          />
+        </figure>
+
+        <div>
+          {category && <span class="book-detail__category">{category}</span>}
+          <h1 class="book-detail__title">{decodedName}</h1>
+
+          {book && (book.averageRating || book.reviewCount) && (
+            <div class="book-detail__rating">
+              {renderStars(book.averageRating)}
+              <span>{book.reviewCount} review{book.reviewCount !== 1 ? 's' : ''}</span>
+            </div>
+          )}
+
+          {book?.isPurchasable && (
+            <p class="book-detail__price">{book.currencySymbol}{book.price}</p>
+          )}
+
+          <div class="book-detail__actions">
+            {book ? (
+              <CheckoutButtoon
+                productId={book.id}
+                isPurchasable={book.isPurchasable}
+                isInStock={book.isInStock}
+                price={book.price}
+                currencySymbol={book.currencySymbol}
+                readMoreUrl={book.permalink}
+              />
+            ) : (
+              <p>Online store details and a cover image are not currently available for this title.</p>
+            )}
+          </div>
+
+          <div class="book-detail__meta">
+            {book && (
+              <div class="book-detail__meta-item">
+                <h5>Availability</h5>
+                <p>{book.isInStock ? 'In Stock' : 'Out of Stock'}</p>
+              </div>
+            )}
+            <div class="book-detail__meta-item">
+              <h5>Category</h5>
+              <p>{category ?? 'General'}</p>
+            </div>
+            {catalogEntry?.year && (
+              <div class="book-detail__meta-item">
+                <h5>Published</h5>
+                <p>{catalogEntry.year}</p>
+              </div>
+            )}
+          </div>
+
+          {book ? (
+            <div class="book-detail__description" set:html={book.description || book.shortDescription} />
+          ) : (
+            <div class="book-detail__description">
+              <p>This title is part of Khalid Rauf Qureshi’s book catalog.</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

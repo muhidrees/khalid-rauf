@@ -1,0 +1,148 @@
+---
+export interface Props {
+  categories?: Array<{ slug: string; name: string; count: number }>;
+  bookCount?: number;
+}
+
+const { categories = [], bookCount = 0 } = Astro.props;
+const currentPath = Astro.url.pathname;
+const isBooksPage = currentPath === '/books';
+---
+
+<aside class="explore-aside" aria-label="Explore the site">
+  <div class="explore-aside__inner">
+    <div class="explore-aside__intro">
+      <span class="explore-aside__eyebrow">Explore</span>
+      <span class="explore-aside__title">Books &amp; categories</span>
+    </div>
+
+    {isBooksPage && (
+      <nav class="explore-aside__categories" aria-label="Filter books by category">
+        <span class="explore-aside__category-label">Browse books</span>
+        <button class="books-filter__btn explore-aside__chip active" type="button" data-filter="all" data-label="All books" aria-pressed="true">
+          All <span>{bookCount}</span>
+        </button>
+        {categories.map((category) => (
+          <button
+            class="books-filter__btn explore-aside__chip"
+            type="button"
+            data-filter={category.slug}
+            data-label={category.name}
+            aria-pressed="false"
+          >
+            {category.name} <span>{category.count}</span>
+          </button>
+        ))}
+      </nav>
+    )}
+  </div>
+</aside>
+
+<style>
+  .explore-aside {
+    position: sticky;
+    top: 0;
+    align-self: stretch;
+    height: calc(100vh - var(--site-header-height, 64px));
+    height: calc(100dvh - var(--site-header-height, 64px));
+    min-width: 0;
+    overflow-y: auto;
+    background: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    border-right: 1px solid var(--color-border);
+  }
+
+  .explore-aside__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .explore-aside__intro {
+    display: grid;
+    gap: 0.12rem;
+    padding-bottom: var(--space-xs);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .explore-aside__eyebrow,
+  .explore-aside__category-label {
+    color: var(--color-gold);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .explore-aside__title {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .explore-aside__categories {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .explore-aside__chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 40px;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: 0.78rem;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+  }
+
+  .explore-aside__chip:hover,
+  .explore-aside__chip.active {
+    border-color: var(--color-border);
+    background: var(--color-bg-primary);
+    color: var(--color-green);
+  }
+
+  .explore-aside__categories {
+    padding-top: var(--space-xs);
+  }
+
+  .explore-aside__chip {
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .explore-aside__category-label {
+    margin-bottom: var(--space-xs);
+  }
+
+  .explore-aside__chip span {
+    color: var(--color-gold);
+    font-size: 0.7rem;
+  }
+
+  @media (max-width: 900px) {
+    .explore-aside {
+      position: static;
+      height: auto;
+      border-right: 0;
+      border-bottom: 1px solid var(--color-border);
+      overflow: visible;
+    }
+
+    .explore-aside__inner {
+      width: min(calc(100% - 3rem), var(--container-width));
+      margin-inline: auto;
+      padding: var(--space-md) 0;
+    }
+  }
+</style>

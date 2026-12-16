@@ -1,0 +1,167 @@
+---
+import Navbar from '../components/layout/Navbar.astro';
+import Footer from '../components/layout/Footer.astro';
+import Aside from '../components/layout/Aside.astro';
+// Global base styles
+import '../styles/base/global.css';
+import '../styles/base/utillites.css';
+
+// Component styles — imported once here so every page/component
+// gets them reliably without relying on scoped @import in each file
+import '../styles/components/navbar.css';
+import '../styles/components/footer.css';
+import '../styles/components/button.css';
+import '../styles/components/card.css';
+
+// Page-specific styles
+import '../styles/pages/home.css';
+
+
+export interface Props {
+  title: string;
+  lang?: string;
+  description?: string;
+  image?: string;
+  bookCategories?: Array<{ slug: string; name: string; count: number }>;
+  bookCount?: number;
+}
+
+const {
+  title,
+  lang = 'en',
+  description = 'Writer, poet, thinker, and leader — exploring literature, politics, philosophy and society.',
+  image = '/og-default.jpg',
+  bookCategories = [],
+  bookCount = 0,
+} = Astro.props;
+
+const isBooksPage = Astro.url.pathname === '/books';
+const hasSidebar = isBooksPage;
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | Khalid Rauf Qureshi</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:type" content="website" />
+
+    <!-- <link rel="icon" type="image/png" href="/favicon.png" /> -->
+    <link rel="icon" href="data:," />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu&display=swap"
+      rel="stylesheet"
+    />
+    <style is:inline>
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .site-layout {
+        --site-header-height: 64px;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+      }
+
+      .site-content {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-width: 0;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable;
+      }
+
+      .site-body {
+        display: grid;
+        flex: 0 0 auto;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(calc(100dvh - var(--site-header-height, 64px)), max-content);
+        min-width: 0;
+      }
+
+      .site-body--with-sidebar {
+        grid-template-columns: 20% minmax(0, 1fr);
+      }
+
+      .site-main {
+        grid-column: 1;
+        min-width: 0;
+        width: 100%;
+        min-height: 0;
+        overflow: visible;
+      }
+
+      .site-body--with-sidebar > .site-main {
+        grid-column: 2;
+      }
+
+      @media (max-width: 900px) {
+        .site-content {
+          display: block;
+          overflow: visible;
+          scrollbar-gutter: auto;
+        }
+
+        .site-body,
+        .site-body--with-sidebar {
+          display: block;
+        }
+
+        html,
+        body {
+          height: auto;
+          overflow: auto;
+        }
+
+        .site-layout {
+          height: auto;
+          min-height: 100vh;
+          min-height: 100dvh;
+          overflow: visible;
+        }
+
+        .site-main {
+          height: auto;
+          min-height: 0;
+          overflow: visible;
+        }
+
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site-layout">
+      <Navbar />
+
+      <div class="site-content">
+        <div class:list={['site-body', { 'site-body--with-sidebar': hasSidebar }]}>
+          {isBooksPage && (
+            <Aside categories={bookCategories} bookCount={bookCount} />
+          )}
+
+          <main class="site-main">
+            <slot />
+          </main>
+        </div>
+        <Footer />
+      </div>
+    </div>
+  </body>
+</html>

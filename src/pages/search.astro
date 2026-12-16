@@ -1,0 +1,195 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { getAllBooks } from '../services/books';
+import { getAllPosts } from '../services/posts';
+import { decodeHtmlEntities, stripHtml, truncate } from '../lib/helpers';
+import '../styles/pages/search.css';
+
+export const prerender = false;
+
+const query = (Astro.url.searchParams.get('q') ?? '').trim().slice(0, 100);
+const normalizedQuery = query.toLocaleLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+const terms = normalizedQuery.split(' ').filter(Boolean);
+
+const sitePages = [
+  {
+    title: 'Books',
+    href: '/books',
+    type: 'Explore',
+    description: 'Browse books, poetry collections, and published works.',
+    keywords: 'book books poetry poems collection reading literature',
+  },
+  {
+    title: 'Articles & Blog',
+    href: '/blog',
+    type: 'Explore',
+    description: 'Read essays and articles on literature, politics, and society.',
+    keywords: 'blog article articles essays writing literature philosophy politics',
+  },
+  {
+    title: 'About Khalid Rauf Qureshi',
+    href: '/about',
+    type: 'Explore',
+    description: 'Learn about the author, poet, thinker, and community leader.',
+    keywords: 'about author writer poet thinker biography',
+  },
+  {
+    title: 'Campaign',
+    href: '/campaign',
+    type: 'Explore',
+    description: 'Discover the campaign for social and political change.',
+    keywords: 'campaign community leadership politics change',
+  },
+  {
+    title: 'Contact',
+    href: '/contact',
+    type: 'Explore',
+    description: 'Get in touch with Khalid Rauf Qureshi.',
+    keywords: 'contact email message get in touch',
+  },
+  {
+    title: 'Urdu Edition',
+    href: '/ur',
+    type: 'Explore',
+    description: 'Visit the Urdu edition landing page.',
+    keywords: 'urdu اردو language',
+  },
+];
+
+type SearchResult = {
+  title: string;
+  href: string;
+  type: string;
+  description: string;
+  score: number;
+};
+
+function getScore(title: string, text: string): number {
+  const searchable = `${title} ${text}`.toLocaleLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!searchable || terms.length === 0) return 0;
+  let score = searchable.includes(normalizedQuery) ? 10 : 0;
+  for (const term of terms) {
+    if (title.toLocaleLowerCase().includes(term)) score += 5;
+    else if (searchable.includes(term)) score += 2;
+  }
+  return score;
+}
+
+let results: SearchResult[] = [];
+
+if (terms.length > 0) {
+  results = sitePages
+    .map((item) => ({
+      title: item.title,
+      href: item.href,
+      type: item.type,
+      description: item.description,
+      score: getScore(item.title, `${item.description} ${item.keywords}`),
+    }))
+    .filter((item) => item.score > 0);
+
+  const [books, posts] = await Promise.all([getAllBooks(), getAllPosts()]);
+
+  for (const book of books) {
+    const title = decodeHtmlEntities(book.name);
+    const description = decodeHtmlEntities(stripHtml(book.shortDescription || book.description));
+    const categoryNames = book.categories.map((category) => category.name).join(' ');
+    const score = getScore(title, `${description} ${categoryNames}`);
+    if (score > 0) {
+      results.push({
+        title,
+        href: `/books/${book.slug}`,
+        type: 'Book',
+        description: truncate(description, 180),
+        score,
+      });
+    }
+  }
+
+  for (const post of posts) {
+    const title = decodeHtmlEntities(post.title);
+    const description = decodeHtmlEntities(stripHtml(post.excerpt));
+    const categoryNames = post.categories.join(' ');
+    const score = getScore(title, `${description} ${categoryNames}`);
+    if (score > 0) {
+      results.push({
+        title,
+        href: `/blog/${post.slug}`,
+        type: 'Article',
+        description: truncate(description, 180),
+        score,
+      });
+    }
+  }
+
+  results.sort((first, second) => second.score - first.score || first.title.localeCompare(second.title));
+} else {
+  results = sitePages.map((item) => ({
+    title: item.title,
+    href: item.href,
+    type: item.type,
+    description: item.description,
+    score: 0,
+  }));
+}
+
+const visibleResults = results.slice(0, 24);
+---
+
+<MainLayout
+  title={query ? `Search: ${query}` : 'Search'}
+  description="Search books, poems, articles, and pages by Khalid Rauf Qureshi."
+>
+  <section class="search-page">
+    <div class="container search-page__container">
+      <p class="search-page__eyebrow">Explore the site</p>
+      <h1>{query ? 'Search results' : 'Find something to read'}</h1>
+      <p class="search-page__summary" aria-live="polite">
+        {query
+          ? `${results.length} result${results.length === 1 ? '' : 's'} for “${query}”${results.length > visibleResults.length ? ` · showing the first ${visibleResults.length}` : ''}`
+          : 'Search books, poetry, articles, and more.'}
+      </p>
+
+      <form class="search-page__form" action="/search" method="get" role="search">
+        <label class="sr-only" for="results-search">Search books, poetry, articles, and pages</label>
+        <input
+          id="results-search"
+          type="search"
+          name="q"
+          value={query}
+          placeholder="Try “poetry”, a book title, or “contact”"
+          maxlength="100"
+          required
+        />
+        <button type="submit">Search</button>
+      </form>
+
+      {visibleResults.length > 0 ? (
+        <div class="search-page__results">
+          {visibleResults.map((result) => (
+            <a class="search-result" href={result.href}>
+              <span class="search-result__type">{result.type}</span>
+              <h2>{result.title}</h2>
+              <p>{result.description}</p>
+              <span class="search-result__open">Open page <span aria-hidden="true">→</span></span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="search-page__empty">
+          <h2>No exact matches yet</h2>
+          <p>Try a book title, “poetry”, “articles”, or choose a section to explore.</p>
+          <div class="search-page__quick-links">
+            <a href="/books">Browse books</a>
+            <a href="/blog">Read articles</a>
+            <a href="/contact">Contact</a>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</MainLayout>

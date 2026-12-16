@@ -1,0 +1,138 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Card from '../../components/ui/Card.astro';
+import CheckoutButtoon from '../../components/books/CheckoutButtoon.astro';
+import { bookCatalog, type CatalogCategory } from '../../data/bookCatalog';
+import { findCatalogProduct, getAllBooks } from '../../services/books';
+import { stripHtml, truncate } from '../../lib/helpers';
+import '../../styles/pages/books.css';
+
+const products = await getAllBooks();
+const books = bookCatalog.map((catalogBook) => ({
+  ...catalogBook,
+  product: findCatalogProduct(catalogBook, products),
+}));
+
+const categoryNames: Record<CatalogCategory, string> = {
+  prose: 'Works of Prose',
+  poetry: 'Works of Poetry',
+  urdu: 'Urdu Books',
+};
+const categories = (['prose', 'poetry', 'urdu'] as const).map((slug) => ({
+  slug,
+  name: categoryNames[slug],
+  count: books.filter((book) => book.category === slug).length,
+}));
+
+function renderStars(rating: number): string {
+  const rounded = Math.round(rating);
+  return '★'.repeat(rounded) + '☆'.repeat(5 - rounded);
+}
+---
+
+<MainLayout
+  title="Books"
+  description="Explore the full collection of books by Khalid Rauf Qureshi — poetry, fiction, and non-fiction."
+  bookCategories={categories}
+  bookCount={books.length}
+>
+  <header class="books-page-hero">
+    <div>
+      <p class="books-page-hero__eyebrow">Independent booksellers · Est. 2019</p>
+      <h1>Books for the <em>endlessly curious.</em></h1>
+    </div>
+    <p class="books-page-hero__description">
+      An evolving collection of stories, ideas, and beautiful objects—selected for readers who still believe in getting lost.
+    </p>
+  </header>
+
+  <section class="section">
+    <div class="container books-page-content">
+      <div class="books-page-heading">
+        <h2 id="booksCategoryHeading">All books</h2>
+        <span id="booksTitleCount">{books.length} titles</span>
+      </div>
+
+      <div class="grid grid-4" id="booksGrid">
+        {books.map((entry) => (
+          <div
+            class="book-item"
+            data-categories={entry.category}
+          >
+            <Card
+              href={`/books/${entry.slug}`}
+              image={entry.coverImage ?? entry.product?.featuredImage ?? '/images/book-placeholder.svg'}
+              imageFallback="/images/book-placeholder.svg"
+              imageAlt={entry.title}
+              category={categoryNames[entry.category]}
+              title={entry.title}
+              meta={entry.year ? `Published ${entry.year}` : truncate(stripHtml(entry.product?.shortDescription ?? ''), 70)}
+              flipDetails={truncate(
+                stripHtml(entry.product?.shortDescription || entry.product?.description || '') ||
+                  (entry.year ? `Published ${entry.year}. Explore this title by Khalid Rauf Qureshi.` : 'Explore this title by Khalid Rauf Qureshi.'),
+                240,
+              )}
+            >
+              {entry.product?.averageRating || entry.product?.reviewCount ? (
+                <Fragment slot="rating">
+                  <div class="card__rating">
+                    {renderStars(entry.product.averageRating)}
+                    <span>({entry.product.reviewCount})</span>
+                  </div>
+                </Fragment>
+              ) : null}
+
+              {entry.product ? (
+                <CheckoutButtoon
+                  productId={entry.product.id}
+                  isPurchasable={entry.product.isPurchasable}
+                  isInStock={entry.product.isInStock}
+                  price={entry.product.price}
+                  currencySymbol={entry.product.currencySymbol}
+                  readMoreUrl={`/books/${entry.slug}`}
+                  size="sm"
+                  full
+                />
+              ) : (
+                <a href={`/books/${entry.slug}`} class="btn btn--secondary btn--sm btn--full">View Book</a>
+              )}
+            </Card>
+          </div>
+        ))}
+      </div>
+
+      {books.length === 0 && (
+        <p class="text-center">No books found in the catalog.</p>
+      )}
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  const filterBtns = document.querySelectorAll('.books-filter__btn');
+  const items = document.querySelectorAll('.book-item');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      filterBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+
+      const filter = btn.getAttribute('data-filter');
+      const label = btn.getAttribute('data-label') || 'All books';
+      const heading = document.getElementById('booksCategoryHeading');
+      if (heading) heading.textContent = filter === 'all' ? 'All books' : label;
+      items.forEach((item) => {
+        const cats = item.getAttribute('data-categories') || '';
+        const show = filter === 'all' || cats.split(',').includes(filter!);
+        (item as HTMLElement).style.display = show ? '' : 'none';
+      });
+      const visibleCount = Array.from(items).filter(
+        (item) => (item as HTMLElement).style.display !== 'none',
+      ).length;
+      const count = document.getElementById('booksTitleCount');
+      if (count) count.textContent = `${visibleCount} ${visibleCount === 1 ? 'title' : 'titles'}`;
+    });
+  });
+</script>

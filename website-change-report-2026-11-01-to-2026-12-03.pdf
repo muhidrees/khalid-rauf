@@ -1,0 +1,140 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 4431 >>
+stream
+0.094 0.208 0.176 rg 0 684 595 158 re f
+0.710 0.545 0.278 rg 0 684 595 4 re f
+BT /F2 9 Tf 0.710 0.545 0.278 rg 1 0 0 1 48 800 Tm (KHALIDRAUF.COM  /  PROJECT CHANGE SUMMARY) Tj ET
+BT /F2 27 Tf 1.000 1.000 1.000 rg 1 0 0 1 48 755 Tm (Website Change Report) Tj ET
+BT /F1 12 Tf 0.969 0.945 0.906 rg 1 0 0 1 48 726 Tm (Khalid Rauf Qureshi  |  1 Nov - 3 Dec 2026) Tj ET
+BT /F2 9 Tf 0.710 0.545 0.278 rg 1 0 0 1 48 702 Tm (CATALOG, LAYOUT AND BOOK EXPERIENCE) Tj ET
+BT /F2 13 Tf 0.094 0.208 0.176 rg 1 0 0 1 48 652 Tm (Executive overview) Tj ET
+0.8 w 0.867 0.835 0.784 RG 48 644 m 547 644 l S
+BT /F1 10 Tf 0.400 0.400 0.400 rg 1 0 0 1 48 625 Tm (The website received coordinated updates to book discovery, page layout, responsive behavior,) Tj ET
+BT /F1 10 Tf 0.400 0.400 0.400 rg 1 0 0 1 48 611 Tm (branding and navigation. This report is based on available project activity and edited-file) Tj ET
+BT /F1 10 Tf 0.400 0.400 0.400 rg 1 0 0 1 48 597 Tm (records.) Tj ET
+BT /F2 13 Tf 0.094 0.208 0.176 rg 1 0 0 1 48 571 Tm (Books catalog and discovery) Tj ET
+0.8 w 0.867 0.835 0.784 RG 48 563 m 547 563 l S
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 534 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 534 Tm (Organized the supplied 81-book catalog into Works of Prose \(38\), Works of Poetry \(23\) and Urdu) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 520 Tm (Books \(20\).) Tj ET
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 499 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 499 Tm (Added category filters and title counts, with book cards linking to individual detail pages.) Tj ET
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 478 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 478 Tm (Connected catalog entries to matching WooCommerce Store API products for available cover images,) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 464 Tm (prices and purchase status.) Tj ET
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 443 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 443 Tm (Added a local placeholder cover when product data or an image is unavailable; 13 catalog entries) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 429 Tm (matched live products during the check.) Tj ET
+BT /F2 13 Tf 0.094 0.208 0.176 rg 1 0 0 1 48 416 Tm (Book detail pages and card layout) Tj ET
+0.8 w 0.867 0.835 0.784 RG 48 408 m 547 408 l S
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 379 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 379 Tm (Book detail routes display title, cover, category, year and available product details;) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 365 Tm (catalog-only titles still have pages when store data is missing.) Tj ET
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 344 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 344 Tm (Reduced excess horizontal padding and adjusted the desktop grid for four columns with cards at) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 330 Tm (least 12rem wide.) Tj ET
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 309 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 309 Tm (Made the card grid responsive, with tighter gaps and automatic column fitting on narrower) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 295 Tm (screens.) Tj ET
+BT /F2 13 Tf 0.094 0.208 0.176 rg 1 0 0 1 48 282 Tm (Shared layout and responsiveness) Tj ET
+0.8 w 0.867 0.835 0.784 RG 48 274 m 547 274 l S
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 245 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 245 Tm (Added a desktop left category rail beside the main area \(20/80 split\) and a stacked layout at) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 231 Tm (mobile widths.) Tj ET
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 210 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 210 Tm (Kept the category sidebar focused on books; refined its viewport height and spacing between) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 196 Tm (Explore and Browse books.) Tj ET
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 175 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 175 Tm (Refined sticky header/sidebar scrolling and made the footer span the full page width.) Tj ET
+0.8 w 0.867 0.835 0.784 RG 48 38 m 547 38 l S
+BT /F1 8 Tf 0.400 0.400 0.400 rg 1 0 0 1 48 19 Tm (CHANGE PERIOD: 1 NOV - 3 DEC 2026) Tj ET
+BT /F2 8 Tf 0.094 0.208 0.176 rg 1 0 0 1 520 19 Tm (PAGE 1) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4210 >>
+stream
+0.094 0.208 0.176 rg 0 684 595 158 re f
+0.710 0.545 0.278 rg 0 684 595 4 re f
+BT /F2 9 Tf 0.710 0.545 0.278 rg 1 0 0 1 48 800 Tm (KHALIDRAUF.COM  /  PROJECT CHANGE SUMMARY) Tj ET
+BT /F2 27 Tf 1.000 1.000 1.000 rg 1 0 0 1 48 755 Tm (Website Change Report) Tj ET
+BT /F1 12 Tf 0.969 0.945 0.906 rg 1 0 0 1 48 726 Tm (Khalid Rauf Qureshi  |  1 Nov - 3 Dec 2026) Tj ET
+BT /F2 9 Tf 0.710 0.545 0.278 rg 1 0 0 1 48 702 Tm (HOME, NAVIGATION, BRAND AND VERIFICATION) Tj ET
+BT /F2 13 Tf 0.094 0.208 0.176 rg 1 0 0 1 48 652 Tm (Homepage and About preview) Tj ET
+0.8 w 0.867 0.835 0.784 RG 48 644 m 547 644 l S
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 615 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 615 Tm (Redesigned the homepage hero with a forest-green editorial palette, gold accents and a framed) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 601 Tm (portrait.) Tj ET
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 580 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 580 Tm (Improved responsive layouts for desktop, tablet, mobile and large displays, including) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 566 Tm (typography, imagery and card sizing.) Tj ET
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 545 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 545 Tm (Reworked the About preview into a portrait-led section with role highlights, clearer hierarchy) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 531 Tm (and matching image/text heights.) Tj ET
+BT /F2 13 Tf 0.094 0.208 0.176 rg 1 0 0 1 48 516 Tm (Navigation, search and language) Tj ET
+0.8 w 0.867 0.835 0.784 RG 48 508 m 547 508 l S
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 479 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 479 Tm (Replaced the top-left text brand with the KR header logo and tuned its size and spacing for) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 465 Tm (desktop and mobile.) Tj ET
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 444 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 444 Tm (Improved English/Urdu toggle emphasis and active-state styling across pages.) Tj ET
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 423 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 423 Tm (Added a styled Urdu landing page at /ur with right-to-left presentation and a return path to) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 409 Tm (English.) Tj ET
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 388 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 388 Tm (Expanded site search to help visitors find books and other site content.) Tj ET
+BT /F2 13 Tf 0.094 0.208 0.176 rg 1 0 0 1 48 373 Tm (Footer identity) Tj ET
+0.8 w 0.867 0.835 0.784 RG 48 365 m 547 365 l S
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 336 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 336 Tm (Replaced footer name text with the header logo, framed in the site's ivory-and-gold colors and) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 322 Tm (paired with a serif caption.) Tj ET
+BT /F2 13 Tf 0.094 0.208 0.176 rg 1 0 0 1 48 307 Tm (Build and coverage notes) Tj ET
+0.8 w 0.867 0.835 0.784 RG 48 299 m 547 299 l S
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 270 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 270 Tm (A production build completed successfully on 3 Dec 2026. A prior build logged a transient) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 256 Tm (WordPress API fetch issue but continued to completion.) Tj ET
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 235 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 235 Tm (Available project records begin on 23 Nov 2026; no recorded changes for 1-22 Nov were found.) Tj ET
+BT /F2 10 Tf 0.710 0.545 0.278 rg 1 0 0 1 53 214 Tm (-) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 214 Tm (The final card-width CSS adjustment is included; the 3 Dec build completed successfully after) Tj ET
+BT /F1 10 Tf 0.137 0.137 0.137 rg 1 0 0 1 68 200 Tm (that change.) Tj ET
+0.8 w 0.867 0.835 0.784 RG 48 38 m 547 38 l S
+BT /F1 8 Tf 0.400 0.400 0.400 rg 1 0 0 1 48 19 Tm (CHANGE PERIOD: 1 NOV - 3 DEC 2026) Tj ET
+BT /F2 8 Tf 0.094 0.208 0.176 rg 1 0 0 1 520 19 Tm (PAGE 2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+8 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000004739 00000 n 
+0000004875 00000 n 
+0000009136 00000 n 
+0000009233 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+9335
+%%EOF

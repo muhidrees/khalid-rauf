@@ -1,0 +1,51 @@
+---
+import Button from '../ui/Button.astro';
+---
+
+<section class="hero">
+  <div class="container grid hero__grid">
+    <figure class="hero__image-wrap">
+      <img
+        src="/images/main.png"
+        alt="Khalid Rauf Qureshi writing at his desk"
+        class="hero__image"
+      />
+    </figure>
+
+    <div class="hero__content">
+      <p class="hero__eyebrow">
+        <span aria-hidden="true"></span>
+        Writer · Poet · Thinker · Leader
+      </p>
+      <h1>Khalid Rauf Qureshi</h1>
+      <p class="hero__description">
+        Exploring the intersections of literature, politics, philosophy, and
+        society through writing and public life.
+      </p>
+      <div class="hero__actions">
+        <Button href="/books" variant="primary">
+          Explore Books
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7"></path>
+          </svg>
+        </Button>
+        <Button href="/about" variant="secondary">About The Author</Button>
+      </div>
+
+      <div class="hero__pillars">
+        <div>
+          <span>Published Works</span>
+          <strong>Poetry &amp; Philosophy</strong>
+        </div>
+        <div>
+          <span>Bilingual Essays</span>
+          <strong>English &amp; Urdu Journal</strong>
+        </div>
+        <div>
+          <span>Featured Series</span>
+          <strong>A Dozen Poems</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,180 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout
+  title="اردو ویب سائٹ جلد آرہی ہے"
+  description="اردو تحریروں، شاعری اور مضامین کے لیے ایک نئی جگہ جلد آرہی ہے۔"
+  lang="ur"
+>
+  <section class="urdu-coming-soon" lang="ur" dir="rtl">
+    <div class="urdu-coming-soon__panel">
+      <div class="urdu-coming-soon__copy">
+        <p class="urdu-coming-soon__eyebrow">
+          <span aria-hidden="true"></span>
+          اردو ایڈیشن
+        </p>
+        <h1>اردو میں ایک نئی ادبی دنیا <em>جلد آرہی ہے</em></h1>
+        <p class="urdu-coming-soon__description">
+          ہم آپ کے لیے اردو تحریروں، شاعری اور تازہ مضامین کا انتخاب تیار کر رہے ہیں۔
+          یہ جگہ جلد آپ کے ساتھ لفظوں اور خیالوں کا ایک نیا سفر شروع کرے گی۔
+        </p>
+        <a class="btn btn--primary urdu-coming-soon__button" href="/" lang="ur">
+          انگریزی ویب سائٹ پر جائیں
+          <span aria-hidden="true">←</span>
+        </a>
+      </div>
+
+      <div class="urdu-coming-soon__art" aria-hidden="true" dir="rtl">
+        <span class="urdu-coming-soon__art-label">A NEW CHAPTER</span>
+        <p>لفظوں کا<br />ایک نیا سفر</p>
+        <span class="urdu-coming-soon__art-rule"></span>
+        <span class="urdu-coming-soon__art-note">اردو ایڈیشن · جلد آرہا ہے</span>
+      </div>
+    </div>
+    <p class="urdu-coming-soon__footnote">آپ کے صبر اور محبت کا شکریہ</p>
+  </section>
+</MainLayout>
+
+<style>
+  .urdu-coming-soon {
+    min-height: calc(100dvh - var(--site-header-height, 64px));
+    display: grid;
+    align-content: center;
+    padding: clamp(24px, 6vw, 88px);
+    background:
+      radial-gradient(ellipse at 12% 18%, rgba(181, 139, 71, 0.1), transparent 34%),
+      var(--color-bg-primary);
+  }
+
+  .urdu-coming-soon__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+    max-width: 1160px;
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .urdu-coming-soon__copy {
+    align-self: center;
+    padding: clamp(32px, 6vw, 76px);
+    text-align: right;
+  }
+
+  .urdu-coming-soon__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 20px;
+    color: var(--color-gold);
+    font-family: var(--font-urdu);
+    font-size: 0.95rem;
+  }
+
+  .urdu-coming-soon__eyebrow span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-gold);
+  }
+
+  .urdu-coming-soon h1 {
+    margin: 0 0 18px;
+    color: var(--color-green);
+    font-family: var(--font-urdu);
+    font-size: clamp(2rem, 4vw, 3.8rem);
+    font-weight: 500;
+    line-height: 1.9;
+  }
+
+  .urdu-coming-soon h1 em {
+    display: block;
+    color: var(--color-gold);
+    font-style: normal;
+  }
+
+  .urdu-coming-soon__description {
+    max-width: 52ch;
+    margin: 0 0 30px;
+    color: var(--color-text-secondary);
+    font-family: var(--font-urdu);
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    line-height: 2.2;
+  }
+
+  .urdu-coming-soon__button {
+    gap: 14px;
+    font-family: var(--font-urdu);
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .urdu-coming-soon__art {
+    display: flex;
+    min-height: 420px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px;
+    color: #fff;
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(181, 139, 71, 0.2), transparent 42%),
+      var(--color-green);
+  }
+
+  .urdu-coming-soon__art-label,
+  .urdu-coming-soon__art-note {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+  }
+
+  .urdu-coming-soon__art p {
+    margin: 28px 0;
+    color: #fff;
+    font-family: var(--font-urdu);
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    line-height: 1.8;
+  }
+
+  .urdu-coming-soon__art-rule {
+    width: 52px;
+    height: 1px;
+    margin-bottom: 20px;
+    background: var(--color-gold);
+  }
+
+  .urdu-coming-soon__art-note {
+    font-family: var(--font-urdu);
+    letter-spacing: 0;
+  }
+
+  .urdu-coming-soon__footnote {
+    margin: 20px auto 0;
+    color: var(--color-text-muted);
+    font-family: var(--font-urdu);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  @media (max-width: 760px) {
+    .urdu-coming-soon {
+      padding: 24px 16px;
+    }
+
+    .urdu-coming-soon__panel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .urdu-coming-soon__art {
+      min-height: 260px;
+    }
+  }
+</style>

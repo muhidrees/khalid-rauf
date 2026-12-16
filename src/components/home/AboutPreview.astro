@@ -1,0 +1,91 @@
+---
+const features = [
+  {
+    title: 'Writer',
+    desc: 'Expressing ideas through poetry, prose and thought-provoking books.',
+    icon: 'M12 19l7-7 3 3-7 7-3-3z M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z M2 2l7.586 7.586 M11 13a2 2 0 104 0 2 2 0 00-4 0z',
+  },
+  {
+    title: 'Political Thinker',
+    desc: 'Advocating for responsible governance, unity and economic prosperity.',
+    icon: 'M3 21h18 M5 21V7l7-4 7 4v14 M9 21v-6h6v6 M9 10h.01 M15 10h.01',
+  },
+  {
+    title: 'Public Intellectual',
+    desc: 'Exploring philosophy, religion and the human condition.',
+    icon: 'M4 19.5A2.5 2.5 0 016.5 17H20 M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z',
+  },
+  {
+    title: 'Community Leader',
+    desc: 'Working for social harmony, education and community development.',
+    icon: 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2 M9 11a4 4 0 100-8 4 4 0 000 8z M23 21v-2a4 4 0 00-3-3.87 M16 3.13a4 4 0 010 7.75',
+  },
+];
+
+const stats = [
+  { value: '12+', label: 'Books Published' },
+  { value: '30+', label: 'Years of Writing' },
+  { value: '100+', label: 'Poems Written' },
+  { value: 'Thousands', label: 'Readers Impacted' },
+];
+---
+
+<section class="section about-preview">
+  <div class="container about-preview__grid">
+    <figure class="about-preview__portrait">
+      <img
+        src="/images/hero_3.png"
+        alt="Khalid Rauf Qureshi writing at a desk with books"
+        class="about-preview__image"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class="about-preview__portrait-caption">
+        <span class="about-preview__portrait-kicker">Author · Poet · Thinker</span>
+        <strong>Khalid Rauf Qureshi</strong>
+      </figcaption>
+    </figure>
+
+    <div class="about-preview__content">
+      <p class="about-preview__eyebrow">About Khalid Rauf Qureshi</p>
+      <h2 class="about-preview__title">
+        Words, ideas, <em>and a life of service.</em>
+      </h2>
+      <p class="about-preview__intro">
+        Khalid Rauf Qureshi brings literature and public life into conversation.
+        His writing explores the ideas, people, and questions that shape society.
+      </p>
+
+      <div class="about-preview__features" aria-label="Areas of work">
+        {features.map((f) => (
+          <article class="about-preview__feature">
+            <span class="about-preview__feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d={f.icon}></path>
+              </svg>
+            </span>
+            <div class="about-preview__feature-copy">
+              <h3>{f.title}</h3>
+              <p>{f.desc}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="about-preview__stats">
+        {stats.map((s) => (
+          <div class="about-preview__stat">
+            <strong>{s.value}</strong>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <a class="btn btn--primary about-preview__cta" href="/about">
+        Read his story
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+

@@ -1,0 +1,325 @@
+.sidebar-open {
+  overflow: hidden;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(17, 35, 29, 0.42);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition), visibility var(--transition);
+}
+
+.sidebar-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: auto;
+  right: 0;
+  z-index: 120;
+  width: min(340px, calc(100vw - 48px));
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-primary);
+  border-left: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  transform: translateX(100%);
+  transition: transform 0.35s ease;
+}
+
+.sidebar.is-open {
+  transform: translateX(0);
+}
+
+.sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sidebar__logo {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: var(--color-green);
+}
+
+.sidebar__close {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+}
+
+.sidebar__close span {
+  position: absolute;
+  top: 19px;
+  left: 10px;
+  width: 18px;
+  height: 2px;
+  background: var(--color-green);
+  transform: rotate(45deg);
+}
+
+.sidebar__close span:last-child {
+  transform: rotate(-45deg);
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md);
+}
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.sidebar__link.active {
+  color: var(--color-green);
+  font-weight: 700;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-sm);
+  border-bottom-color: transparent;
+}
+
+.sidebar__footer {
+  margin-top: auto;
+  padding: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.sidebar__lang {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 30px;
+}
+
+.sidebar__lang a {
+  flex: 1;
+  padding: 8px 12px;
+  text-align: center;
+  border-radius: 25px;
+  color: var(--color-text-secondary);
+}
+
+.sidebar__lang a.active {
+  background: var(--color-green);
+  color: #fff;
+  font-weight: 600;
+}
+
+.sidebar--books {
+  right: auto;
+  left: 0;
+  width: 202px;
+  height: 100vh;
+  height: 100dvh;
+  padding: 0 24px;
+  background: #f1f2e9;
+  border: 0;
+  border-right: 1px solid #dfe0d7;
+  box-shadow: none;
+  transform: none;
+}
+
+.sidebar--books .sidebar__header {
+  min-height: 65px;
+  margin: 0 -24px;
+  padding: 0 24px;
+  border: 0;
+}
+
+.sidebar--books .sidebar__logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #38433b;
+  font-size: 1rem;
+  font-weight: 500;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.sidebar__brand-icon {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sidebar--books .sidebar__close {
+  display: none;
+}
+
+.sidebar__categories {
+  display: flex;
+  flex-direction: column;
+  margin-top: 52px;
+}
+
+.sidebar__eyebrow {
+  margin: 0 0 14px;
+  color: #8a9088;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.sidebar__category {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% + 24px);
+  min-height: 31px;
+  margin-left: -24px;
+  padding: 0 0 0 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #727a71;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+.sidebar__category:hover,
+.sidebar__category.active {
+  background: transparent;
+  border: 0;
+  color: #29352f;
+}
+
+.sidebar__category.active {
+  font-weight: 700;
+}
+
+.sidebar__category.active::before {
+  position: absolute;
+  left: 0;
+  width: 2px;
+  height: 15px;
+  background: #29352f;
+  content: '';
+}
+
+.sidebar__count {
+  color: #8a9088;
+  font-size: 0.62rem;
+}
+
+.sidebar__quote {
+  margin: auto 0 27px;
+  color: #848a81;
+  font-family: var(--font-heading);
+  font-size: 0.67rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.sidebar__quote p {
+  margin: 0 0 8px;
+  color: inherit;
+}
+
+.sidebar__quote cite {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.52rem;
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.books-layout .navbar {
+  display: none;
+}
+
+.books-layout main,
+.books-layout .footer {
+  margin-left: 202px;
+}
+
+@media (min-width: 901px) {
+  .sidebar-backdrop {
+    display: none;
+  }
+
+  .sidebar--books {
+    display: flex;
+  }
+}
+
+@media (max-width: 900px) {
+  .books-layout .navbar {
+    display: block;
+  }
+
+  .sidebar--books {
+    z-index: 120;
+    width: min(300px, calc(100vw - 48px));
+    height: 100dvh;
+    padding: 0 var(--space-md);
+    background: var(--color-bg-primary);
+    border-right: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+    transform: translateX(-100%);
+  }
+
+  .sidebar--books.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar--books .sidebar__header {
+    margin: 0 calc(-1 * var(--space-md));
+    padding: 0 var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .sidebar--books .sidebar__close {
+    display: block;
+  }
+
+  .sidebar__categories {
+    margin-top: var(--space-lg);
+  }
+
+  .sidebar__category {
+    width: calc(100% + var(--space-md));
+    margin-left: calc(-1 * var(--space-md));
+    padding: 0 var(--space-md);
+  }
+
+  .books-layout main,
+  .books-layout .footer {
+    margin-left: 0;
+  }
+}

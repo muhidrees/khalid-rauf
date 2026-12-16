@@ -1,0 +1,134 @@
+---
+const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Books', href: '/books' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'About', href: '/about' },
+  { label: 'Campaign', href: '/campaign' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const currentPath = Astro.url.pathname;
+const isUrduPage = currentPath.startsWith('/ur');
+---
+
+<header class="navbar">
+  <div class="navbar__inner">
+    <a href="/" class="navbar__logo" aria-label="Khalid Rauf Qureshi home">
+      <img src="/images/Kalid%20Rauf%20logo%202.png" alt="Khalid Rauf Qureshi" />
+    </a>
+
+    <nav class="navbar__links" aria-label="Main navigation">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={{ active: currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href)) }}
+          aria-current={currentPath === item.href ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="navbar__actions">
+      <div class="navbar__lang">
+        <a
+          href="/"
+          class:list={{ active: !isUrduPage }}
+          aria-current={!isUrduPage ? 'page' : undefined}
+        >
+          English
+        </a>
+
+        <span class="navbar__lang-divider">/</span>
+
+        <a
+          href="/ur"
+          class:list={{ active: isUrduPage }}
+          aria-current={isUrduPage ? 'page' : undefined}
+        >
+          اردو
+        </a>
+      </div>
+
+      <div class="navbar__search-wrap">
+        <button
+          class="navbar__search"
+          type="button"
+          aria-label="Open site search"
+          aria-expanded="false"
+          aria-controls="site-search-panel"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <div class="navbar__search-panel" id="site-search-panel" hidden>
+          <form action="/search" method="get" role="search">
+            <label for="site-search-input">Search this site</label>
+            <div class="navbar__search-field">
+              <input
+                id="site-search-input"
+                name="q"
+                type="search"
+                placeholder="Books, poetry, articles..."
+                autocomplete="off"
+                maxlength="100"
+                required
+              />
+              <button type="submit" aria-label="Submit search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="navbar__search-suggestions">
+            <span>Explore</span>
+            <a href="/books">Books</a>
+            <a href="/blog">Articles</a>
+            <a href="/contact">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const searchWrap = document.querySelector('.navbar__search-wrap');
+  const searchButton = searchWrap?.querySelector<HTMLButtonElement>('.navbar__search');
+  const searchPanel = searchWrap?.querySelector<HTMLDivElement>('.navbar__search-panel');
+  const searchInput = searchWrap?.querySelector<HTMLInputElement>('#site-search-input');
+
+  if (searchWrap && searchButton && searchPanel && searchInput) {
+    const closeSearch = () => {
+      searchPanel.hidden = true;
+      searchButton.setAttribute('aria-expanded', 'false');
+    };
+
+    searchButton.addEventListener('click', () => {
+      const isOpen = searchButton.getAttribute('aria-expanded') === 'true';
+      searchButton.setAttribute('aria-expanded', String(!isOpen));
+      searchPanel.hidden = isOpen;
+      if (!isOpen) searchInput.focus();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !searchWrap.contains(event.target)) {
+        closeSearch();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !searchPanel.hidden) {
+        closeSearch();
+        searchButton.focus();
+      }
+    });
+  }
+</script>

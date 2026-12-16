@@ -1,0 +1,135 @@
+.container {
+  width: min(calc(100% - 3rem), var(--container-width));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-xl);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+/* auto-fit + minmax: cards size themselves safely, never overflow a track */
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.section-heading {
+  min-width: 0;
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .container {
+    width: min(calc(100% - 2.5rem), 820px);
+  }
+
+  .section {
+    padding-block: var(--space-lg);
+  }
+
+  .grid {
+    gap: var(--space-md);
+  }
+
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 2rem);
+  }
+
+  .section {
+    padding-block: var(--space-lg);
+  }
+
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Force exact column counts at wider breakpoints so layout still matches design intent */
+@media (min-width: 700px) {
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1100px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 1201px) and (max-width: 1599px) {
+  .container {
+    width: min(calc(100% - 5rem), 1500px);
+  }
+
+  .grid {
+    gap: clamp(16px, 1.2vw, 24px);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1600px) {
+  .container {
+    width: min(calc(100% - 4rem), 1800px);
+  }
+
+  .section {
+    padding-block: clamp(var(--space-xl), 4vw, 5.5rem);
+  }
+
+  .grid {
+    gap: clamp(var(--space-md), 1.25vw, 2rem);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 2200px) {
+  .container {
+    width: min(calc(100% - 8rem), 1920px);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* This is the actual fix for the "full screen card" bug — grid items must be allowed to shrink */
+.grid > * {
+  min-width: 0;
+}

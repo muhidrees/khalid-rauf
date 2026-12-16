@@ -1,0 +1,199 @@
+---
+import Card from '../ui/Card.astro';
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { bookCatalog } from '../../data/bookCatalog';
+import { getBooks } from '../../services/books';
+import type { Book } from '../../types/book';
+import { decodeHtmlEntities, stripHtml, truncate } from '../../lib/helpers';
+
+const shootingStarSlug = 'shooting-star';
+const fetchedBooks = await getBooks(7);
+const shootingStarProduct = fetchedBooks.find((book) => book.slug === shootingStarSlug);
+const remoteBooks = fetchedBooks
+  .slice(2, 7)
+  .filter((book) => book.slug !== shootingStarSlug)
+  .slice(0, 4);
+const fallbackCatalogBooks = bookCatalog.filter(
+  (book) => book.slug !== shootingStarSlug && !remoteBooks.some((remoteBook) => remoteBook.slug === book.slug),
+);
+const shootingStarEntry = bookCatalog.find((book) => book.slug === shootingStarSlug);
+
+function mapRemoteBook(book: Book) {
+  const summary = truncate(stripHtml(book.shortDescription) || stripHtml(book.description), 240);
+  return {
+    slug: book.slug,
+    name: decodeHtmlEntities(book.name),
+    image: bookCatalog.find((entry) => entry.slug === book.slug)?.coverImage ?? book.featuredImage,
+    category: book.categories.find((category) => category.slug !== 'books')?.name ?? 'Book',
+    meta: truncate(stripHtml(book.shortDescription) || stripHtml(book.description), 70),
+    flipDetails: summary,
+    averageRating: book.averageRating,
+    reviewCount: book.reviewCount,
+    actionHref: book.isPurchasable ? `/books/${book.slug}` : book.addToCartUrl,
+    actionLabel: book.isPurchasable
+      ? `${book.currencySymbol}${book.price} — ${book.addToCartText}`
+      : book.addToCartText,
+  };
+}
+
+function mapCatalogBook(book: (typeof bookCatalog)[number]) {
+  const details = book.year
+    ? `Published ${book.year}. Explore this title by Khalid Rauf Qureshi.`
+    : 'Explore this title by Khalid Rauf Qureshi.';
+  return {
+    slug: book.slug,
+    name: book.title,
+    image: book.coverImage ?? '/images/book-placeholder.svg',
+    category: ({ prose: 'Works of Prose', poetry: 'Works of Poetry', urdu: 'Urdu Books' })[book.category],
+    meta: book.year ? `Published ${book.year}` : '',
+    flipDetails: details,
+    averageRating: 0,
+    reviewCount: 0,
+    actionHref: `/books/${book.slug}`,
+    actionLabel: 'View Book',
+  };
+}
+
+const otherBooks = [
+  ...remoteBooks.map(mapRemoteBook),
+  ...fallbackCatalogBooks.slice(0, Math.max(0, 4 - remoteBooks.length)).map(mapCatalogBook),
+];
+const shootingStarCard = shootingStarProduct
+  ? mapRemoteBook(shootingStarProduct)
+  : shootingStarEntry
+    ? mapCatalogBook(shootingStarEntry)
+    : null;
+const books = [...otherBooks, ...(shootingStarCard ? [shootingStarCard] : [])];
+
+function renderStars(rating: number): string {
+  const rounded = Math.round(rating);
+  return '★'.repeat(rounded) + '☆'.repeat(5 - rounded);
+}
+---
+
+<section class="section">
+  <div class="container">
+    <SectionHeading eyebrow="Featured Books" title="Books That Inspire" />
+
+    <div class="grid featured-books-grid">
+      {books.map((book) => (
+        <Card
+          href={`/books/${book.slug}`}
+          image={book.image}
+          imageFallback="/images/book-placeholder.svg"
+          imageAlt={book.name}
+          category={book.category}
+          title={book.name}
+          meta={book.meta}
+          flipDetails={book.flipDetails}
+        >
+          {book.averageRating || book.reviewCount ? (
+            <Fragment slot="rating">
+              <div class="card__rating">
+                {renderStars(book.averageRating)}
+                <span>({book.reviewCount})</span>
+              </div>
+            </Fragment>
+          ) : null}
+
+          <div class="featured-book-actions">
+            <Button href={book.actionHref} variant="secondary" size="sm" full>
+              {book.actionLabel}
+            </Button>
+            <a
+              href={`/books/${book.slug}`}
+              class="featured-book-details"
+              aria-label={`View details for ${decodeHtmlEntities(book.name)}`}
+              title="View details"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12Z" />
+                <circle cx="12" cy="12" r="2.7" />
+              </svg>
+            </a>
+          </div>
+        </Card>
+      ))}
+    </div>
+
+    {books.length === 0 && (
+      <p class="text-center">No books found yet. Add products in WordPress/WooCommerce to see them here.</p>
+    )}
+
+    {books.length > 0 && (
+      <div class="section__footer">
+        <Button href="/books" variant="primary">View all books →</Button>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .section__footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
+    padding-bottom: 5%;
+  }
+  .featured-books-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .featured-book-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .featured-book-actions :global(.btn--full) {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    white-space: normal;
+  }
+  .featured-book-details {
+    display: inline-flex;
+    flex: 0 0 42px;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-green);
+    transition: color var(--transition), background var(--transition), border-color var(--transition);
+  }
+  .featured-book-details:hover,
+  .featured-book-details:focus-visible {
+    border-color: var(--color-green);
+    background: var(--color-green);
+    color: #fff;
+  }
+  .featured-book-details:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  .featured-book-details svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 1.7;
+  }
+
+  @media (max-width: 1100px) {
+    .featured-books-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 700px) {
+    .featured-books-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .featured-books-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

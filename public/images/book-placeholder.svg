@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-labelledby="title description">
+  <title id="title">Book cover placeholder</title>
+  <desc id="description">A simple open-book illustration on a forest-green background.</desc>
+  <rect width="600" height="800" fill="#18352d"/>
+  <path d="M92 344c75-35 142-35 208 0v210c-66-35-133-35-208 0V344Zm416 0c-75-35-142-35-208 0v210c66-35 133-35 208 0V344Z" fill="none" stroke="#d7b676" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M300 344v210" fill="none" stroke="#d7b676" stroke-width="6"/>
+  <path d="M145 405h105m-105 45h105m105-45h105m-105 45h105" fill="none" stroke="#f7f1e7" stroke-opacity=".58" stroke-width="5" stroke-linecap="round"/>
+  <text x="300" y="650" fill="#f7f1e7" font-family="Georgia,serif" font-size="26" text-anchor="middle" letter-spacing="4">KHALID RAUF QURESHI</text>
+  <text x="300" y="692" fill="#d7b676" font-family="Arial,sans-serif" font-size="15" text-anchor="middle" letter-spacing="5">BOOK DETAILS COMING SOON</text>
+</svg>
